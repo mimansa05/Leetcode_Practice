@@ -8,7 +8,7 @@ class Solution {
         int prev=intervals[0][1];
         for(int i=1;i<n;i++)
         {
-            //if start of current <= end of previous
+            //if start of current < end of previous
             if(intervals[i][0]<prev) count++;
             else
             {
