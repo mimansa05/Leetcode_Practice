@@ -1,10 +1,47 @@
 class Solution {
     public int maxProfit(int[] prices) {
         int n=prices.length;
-        int buy=1;
-        int cap=2;
-        int dp[][][]=new int[n][buy+1][cap+1];
-        for(int y[][]:dp)
+        int dp[][][]=new int[n+1][2][3];
+       /** dp[n][buy][cap]=0;
+        for(int ind=0;ind<n;ind++)
+        {
+            dp[ind][buy][0]=0;
+        }*/
+        for(int ind=n-1;ind>=0;ind--)
+        {
+            for(int buy=0;buy<=1;buy++)
+            {
+                for(int cap=2;cap>0;cap--)
+                {
+                    int profit=0;
+                    if(buy==1){
+                    int take=-prices[ind]+dp[ind+1][0][cap];
+                    int no=dp[ind+1][1][cap];
+                    profit=Math.max(take,no);
+                    }
+                    else
+                    {
+                        int take=prices[ind]+dp[ind+1][1][cap-1];
+                        int no=dp[ind+1][0][cap];
+                        profit=Math.max(take,no);
+                    }
+                    dp[ind][buy][cap]=profit;
+                }
+            }
+        }
+        return dp[0][1][2];
+    }
+}
+
+
+
+
+
+
+
+
+
+       /** for(int y[][]:dp)
         {
             for(int x[]:y)
             {
@@ -37,5 +74,4 @@ class Solution {
             }
         }
         return dp[ind][buy][cap]=profit;
-    }
-}
+    }*/
